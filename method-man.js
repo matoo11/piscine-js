@@ -1,8 +1,8 @@
-function words(string) {
-    return string.split(" ");
+function words(str) {
+    return str.split(" ");
 }
-function sentence(arr) {
-    const str = arr.join(" ");
+function sentence(str) {
+    const str = str.join(" ");
     return str;
 }
 function yell(str) {
@@ -12,8 +12,5 @@ function whisper(str) {
     return ('*' + str.toLowerCase() + '*');
 }
 function capitalize(str) {
-    if (typeof str !== "String") {
-        return str
-    }
-    return str.capitalize();
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
