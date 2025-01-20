@@ -12,5 +12,5 @@ function whisper(str) {
     return ('*'+str.toLowerCase()+'*');
 }
 function capitalize(str){
-return str.capitalize();
+return string(str.capitalize());
 }
