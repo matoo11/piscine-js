@@ -2,8 +2,7 @@ function words(str) {
     return str.split(" ");
 }
 function sentence(str) {
-    const str = str.join(" ");
-    return str;
+    return str.join(" ");
 }
 function yell(str) {
     return str.toUpperCase();
