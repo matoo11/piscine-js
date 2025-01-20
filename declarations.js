@@ -9,10 +9,10 @@ undef:undefined
 console.log(obj)
 const nested =Object.freeze( {
     arr: Object.freeze([4, undefined, '2']), 
-    obj: {
+    obj:Object.freeze( {
       str: "matooq", 
       num: 1,             
       bool: true          
-    }
+    })
   });
 console.log(nested)
