@@ -1,6 +1,5 @@
-const escapeStr = "`\\/, \"'";
-const arr=[4,'2'];
-
+export const escapeStr = "`\\/, \"'";
+export const arr=[4,'2'];
 const obj={
 str:"matooq",
  num:1,
