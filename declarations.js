@@ -1,5 +1,7 @@
-export const escapeStr = "`\\/, \"'";
-export const arr=[4,'2'];
+const escapeStr = "`\\/, \"'";
+const arr=[4,'2'];
+Object.freeze(arr)
+console.log(arr)
 const obj={
 str:"matooq",
  num:1,
@@ -16,5 +18,6 @@ const nested = {
       bool: true          
     }
   };
+Object.freeze(nested.arr)  
 Object.freeze(nested);
 console.log(nested)
