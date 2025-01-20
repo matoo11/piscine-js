@@ -8,6 +8,7 @@ bool:true,
 undef:undefined
 };
 Object.freeze(obj);
+console.log(obj)
 const nested = {
     arr: [4, undefined, '2'], 
     obj: {
@@ -17,3 +18,4 @@ const nested = {
     }
   };
 Object.freeze(nested);
+console.log(nested)
