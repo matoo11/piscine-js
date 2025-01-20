@@ -1,12 +1,12 @@
 function getAcceleration(data) {
-    if ('Δv' in obj && 'Δt' in obj) {
-        return obj.Δv / obj.Δt;
+    if ('Δv' in data && 'Δt' in data) {
+        return data.Δv / data.Δt;
     }
-    if ('f' in obj && 'm' in obj) {
-        return obj.f / obj.m;
+    if ('f' in data && 'm' in data) {
+        return data.f / data.m;
     }
-    if ('d' in obj && 't' in obj) {
-        return (obj.d * 2) / ((obj.t) * (obj.t));
+    if ('d' in data && 't' in data) {
+        return (data.d * 2) / ((data.t) * (data.t));
     }
     return "impossible";
 }
