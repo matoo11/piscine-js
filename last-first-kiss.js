@@ -10,7 +10,7 @@ function last(arr) {
 }
 function kiss(arr) {
     if (arr.length > 0) {
-        const arrr = [arr[0], arr[arr.length - 1]];
+        const arrr = [arr[arr.length - 1], arr[0]];
         return arrr;
     }
 }
