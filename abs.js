@@ -1,5 +1,5 @@
 function isPositive(num) {
-    if (typeof num == "int" && num > 0)
+    if (Number.isInteger(num) && num > 0)
         return true;
     return false;
 }
