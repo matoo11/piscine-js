@@ -9,8 +9,11 @@ function yell(str) {
     return str.toUpperCase();
 }
 function whisper(str) {
-    return ('*'+str.toLowerCase()+'*');
+    return ('*' + str.toLowerCase() + '*');
 }
-function capitalize(str){
-    return str[0].toUpperCase() + str.slice(1);
+function capitalize(str) {
+    if (typeof str == String) {
+        return str.capitalize();
+    }
+    return str
 }
