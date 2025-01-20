@@ -8,6 +8,6 @@ const is = {
     arr: (n) => Array.isArray(n),
     obj: (n) => typeof n === "object" && !is.fun(n) && !is.arr(n) && n !== null,
     fun: (n) => typeof n === "function",
-    truthy: (n) => n,
+    truthy: (n) => !!n,
     falsy: (n) => !n
 };
