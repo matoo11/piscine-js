@@ -5,6 +5,9 @@ function isPositive(num) {
 }
 function abs(num) {
     let state = isPositive(num);
+    if (num === 0) {
+        return 0;
+    }
     if (state) {
         return num;
     }
