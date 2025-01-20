@@ -12,7 +12,7 @@ function whisper(str) {
     return ('*' + str.toLowerCase() + '*');
 }
 function capitalize(str) {
-    if (typeof str == String) {
+    if (typeof str === "String") {
         return str.capitalize();
     }
     return str
