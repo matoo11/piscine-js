@@ -1,23 +1,18 @@
-const escapeStr = "`\\/, \"'";
-const arr=[4,'2'];
-Object.freeze(arr)
-console.log(arr)
-const obj={
+export const escapeStr = "`\\/, \"'";
+export const arr=Object.freeze([4,'2']);
+const obj=Object.freeze({
 str:"matooq",
  num:1,
 bool:true,
 undef:undefined
-};
-Object.freeze(obj);
+});
 console.log(obj)
-const nested = {
-    arr: [4, undefined, '2'], 
+const nested =Object.freeze( {
+    arr: Object.freeze([4, undefined, '2']), 
     obj: {
       str: "matooq", 
       num: 1,             
       bool: true          
     }
-  };
-Object.freeze(nested.arr)  
-Object.freeze(nested);
+  });
 console.log(nested)
