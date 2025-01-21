@@ -1,30 +1,35 @@
 function multiply(a, b) {
-    let final = 0;
-    let positiveB = Math.abs(b);
+    let result = 0;
+    const positiveB = Math.abs(b);
     for (let i = 0; i < positiveB; i++) {
-        final += a;
+        result += Math.abs(a);
     }
-    if (b < 0) {
-        final = -final;
+    if ((a < 0 && b >= 0) || (a >= 0 && b < 0)) {
+        result = -result;
     }
-    return final;
+    return result;
 }
 function divide(a, b) {
-    let count = 0;
-    for (let i = 0; a >= b; i++) {
-        a -= b;
-        count++;
+    if (b === 0) return Infinity;
+    let quotient = 0;
+    let remainder = Math.abs(a);
+    while (remainder >= Math.abs(b)) {
+        remainder -= Math.abs(b);
+        quotient++;
     }
-    return count;
+    if ((a < 0 && b >= 0) || (a >= 0 && b < 0)) {
+        quotient = -quotient;
+    }
+    return quotient;
 }
 function modulo(a, b) {
-    if (a < b) {
-        return a;
+    if (b === 0) return NaN;
+    let remainder = Math.abs(a);
+    while (remainder >= Math.abs(b)) {
+        remainder -= Math.abs(b);
     }
-    let num = divide(a, b);
-    let remainder = a;
-    for (let i = 0; i < num; i++) {
-        remainder -= b;
+    if (a < 0) {
+        remainder = -remainder;
     }
     return remainder;
 }
