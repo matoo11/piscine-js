@@ -3,5 +3,5 @@ let final="";
 for (let i=0;i<num;i++){
     final+=str;
 }
-return finall;
+return final;
 }
