@@ -1,10 +1,16 @@
 function multiply(a, b) {
     let final = 0;
-    for (let i = 0; i < b; i++) {
+    let positiveB = Math.abs(b);
+    for (let i = 0; i < positiveB; i++) {
         final += a;
     }
+    if (b < 0) {
+        final = -final;
+    }
+
     return final;
 }
+
 function divide(a, b) {
     let count = 0;
     for (let i = 0; a >= b; i++) {
