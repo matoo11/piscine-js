@@ -18,6 +18,8 @@ function modulo(a, b) {
         return a;
     }
     let num = divide(a, b);
-    a -= num * b;
+    for (let i = 0; i < num; i++) {
+        a -= b;
+    }
     return a;
 }
