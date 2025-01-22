@@ -8,13 +8,13 @@ function split(str, element) {
             result.push(str.slice(start));
             break;
         }
-
         result.push(str.slice(start, index));
         start = index + element.length;
     }
-    if (str[str.length - element.length] === element) {
+    if (str.slice(-element.length) === element) {
         result.push('');
     }
+
     return result;
 }
 
