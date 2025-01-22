@@ -1,46 +1,48 @@
-function round(input) {
-    for (let i = 0; i < input.length; i++) {
-        let num = input[i];
-        let integerPart = Math.floor(num);
-        let decimalPart = num - integerPart;
-        if (decimalPart >= 0.5) {
-            integerPart = integerPart + 1;
-        }
-        input[i] = integerPart;
+function round(number) {
+    if (number >= 0) {
+        return floor(number + 0.5);
+    } else {
+        return ceil(number - 0.5);
     }
-    return input;
 }
 
-function ceil(input) {
-    for (let i = 0; i < input.length; i++) {
-        let num = input[i];
-        let integerPart = Math.floor(num);
-        let decimalPart = num - integerPart;
-        if (decimalPart > 0) {
-            integerPart = integerPart + 1;
-        }
-        input[i] = integerPart;
+function ceil(number) {
+    const integer = trunc(number);
+    if (number > integer) {
+        return integer + 1;
+    } else {
+        return integer;
     }
-    return input;
 }
 
-function floor(input) {
-    for (let i = 0; i < input.length; i++) {
-        let num = input[i];
-        let integerPart = Math.floor(num);
-        if (num < 0 && num !== integerPart) {
-            integerPart = integerPart - 1;
-        }
-        input[i] = integerPart;
+function floor(number) {
+    const integer = trunc(number);
+    if (number < integer) {
+        return integer - 1;
+    } else {
+        return integer;
     }
-    return input;
 }
 
-function trunc(input) {
-    for (let i = 0; i < input.length; i++) {
-        let num = input[i];
-        let integerPart = Math.floor(num);
-        input[i] = integerPart;
+function trunc(number) {
+    if (number === 0) {
+        return 0;
+    } else if (number < 0) {
+        return -trunc(-number);
+    } else {
+        let exp = 0;
+        while (10 ** exp <= number) {
+            exp++;
+        }
+
+        let result = 0;
+        for (let i = exp - 1; i >= 0; i--) {
+            const base = 10 ** i;
+            while (result + base <= number) {
+                result += base;
+            }
+        }
+
+        return result;
     }
-    return input;
 }
