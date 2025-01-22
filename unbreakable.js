@@ -5,7 +5,7 @@ function split(str, element) {
         if (str.slice(i, i + element.length) === element) {
             result.push(currentSubstring);
             currentSubstring = '';
-            i += element.length - 1;
+            i += element.length - 1; 
         } else {
             currentSubstring += str[i];
         }
