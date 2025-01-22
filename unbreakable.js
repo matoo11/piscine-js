@@ -1,19 +1,18 @@
 function split(str, element) {
     let result = [];
-    let currentSubstring = '';
-    for (let i = 0; i < str.length; i++) {
-        if (str.slice(i, i + element.length) === element) {
-            result.push(currentSubstring);
-            currentSubstring = '';
-            i += element.length - 1; 
-        } else {
-            currentSubstring += str[i];
+    let start = 0;
+    while (start < str.length) {
+        let index = str.indexOf(element, start);
+        if (index === -1) {
+            result.push(str.slice(start));
+            break;
         }
+        result.push(str.slice(start, index));
+        start = index + element.length;
     }
-    result.push(currentSubstring);
+
     return result;
 }
-
 function join(arr, element) {
     let result = '';
     for (let i = 0; i < arr.length; i++) {
