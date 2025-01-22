@@ -1,30 +1,43 @@
-function split(str, element) {
-    let result = [];
-    let start = 0;
-
-    while (start < str.length) {
-        let index = str.indexOf(element, start);
-        if (index === -1) {
-            result.push(str.slice(start));
-            break;
+function split(inputStr, delimiter) {
+    if (delimiter === undefined) return [inputStr];
+    
+    const output = [];
+    let currentIndex = 0;
+    let foundAtIndex = -1;
+  
+    if (delimiter === '') {
+      for (let idx = 0; idx < inputStr.length; idx++) {
+        output.push(inputStr[idx]);
+      }
+      return output;
+    }
+  
+    for (let idx = 0; idx <= inputStr.length - delimiter.length; idx++) {
+      let isMatch = true;
+      for (let j = 0; j < delimiter.length; j++) {
+        if (inputStr[idx + j] !== delimiter[j]) {
+          isMatch = false;
+          break;
         }
-        result.push(str.slice(start, index));
-        start = index + element.length;
+      }
+      if (isMatch) {
+        output.push(inputStr.substring(currentIndex, idx));
+        currentIndex = idx + delimiter.length;
+        idx = currentIndex - 1;
+      }
     }
-    if (str.slice(-element.length) === element) {
-        result.push('');
-    }
-
-    return result;
+  
+    output.push(inputStr.substring(currentIndex));
+    return output;
 }
 
-function join(arr, element) {
-    let result = '';
-    for (let i = 0; i < arr.length; i++) {
-        if (i > 0) {
-            result += element;
-        }
-        result += arr[i];
+function join(elements, delimiter = ',') {
+    if (elements.length === 0) return '';
+  
+    let joinedString = '' + elements[0];
+    for (let idx = 1; idx < elements.length; idx++) {
+      joinedString += delimiter + elements[idx];
     }
-    return result;
+  
+    return joinedString;
 }
