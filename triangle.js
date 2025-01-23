@@ -8,3 +8,4 @@ function triangle(str, num) {
     }
     return line;
 }
+console.log(triangle("*", 5));
