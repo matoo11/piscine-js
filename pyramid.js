@@ -1,14 +1,13 @@
-function pyramid(depth) {
-    let result = '';
-
-    for (let i = 1; i <= depth; i++) {
-        for (let j = 1; j <= depth - i; j++) {
-            result += ' ';
-        }
-        for (let k = 1; k <= 2 * i - 1; k++) {
-            result += '*';
-        }
-        result += '\n';
+function pyramid(str, num) {
+    let final = ''
+    for (let i = 1; i <= num; i++) {
+      for (let j = i; j < num; j++) {
+        final += ' '.repeat(str.length)
+      }
+      for (let k = 1; k < i * 2; k++) {
+        final += str
+      }
+      final += '\n'
     }
-    return result;
-}
+    return final.slice(0, -1)
+  }
