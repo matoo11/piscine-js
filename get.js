@@ -1,13 +1,10 @@
-function get(src, path) {
+export function get(src, path) {
     const keys = path.split('.');
-    let value = src;
+    let result = src;
     for (let i = 0; i < keys.length; i++) {
-        const key = keys[i];
-        if (value && typeof value === 'object' && key in value) {
-            value = value[key];
-        } else {
+        if (result == null)
             return undefined;
-        }
+        result = result[keys[i]];
     }
-    return value;
+    return result;
 }
