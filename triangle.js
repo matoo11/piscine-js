@@ -1,13 +1,9 @@
 function triangle(str, num) {
-    if (typeof str === 'string' && typeof num === 'number') {
-        let line = "";
-        for (let i = 0; i < num; i++) {
-            for (let j = 0; j < i + 1; j++) {
-                line += str;
-            }
-            line += "\n";
-        }
-        return line;
+    let result = '';
+    for (let i = 0; i < num; i++) {
+      result += str.repeat(i);
+      if (i < num)
+         result += '\n';
     }
-    return "";
-}
+    return result;
+  }
