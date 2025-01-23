@@ -11,5 +11,6 @@ function nasa(N) {
             result.push(i.toString());
         }
     }
-    return result.join(",");
+    return result.join(" ");
 }
+
