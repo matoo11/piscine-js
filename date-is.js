@@ -2,6 +2,9 @@ function isValid(date) {
     if (date instanceof Date && !isNaN(date)) {
         return true;
     }
+    if (typeof date === 'number' && !isNaN(new Date(date))) {
+        return true;
+    }
     return false;
 }
 
@@ -20,7 +23,7 @@ function isBefore(date1, date2) {
 }
 
 function isFuture(date) {
-    let newDate=new Date();
+    const newDate = new Date();
     if (isValid(date) && date > newDate) {
         return true;
     }
@@ -28,7 +31,7 @@ function isFuture(date) {
 }
 
 function isPast(date) {
-    let newDate=new Date();
+    const newDate = new Date();
     if (isValid(date) && date < newDate) {
         return true;
     }
