@@ -1,7 +1,7 @@
 function firstDayWeek(week, year) {
     let date = new Date(year, 0, 1);
-    while (date.getDay() !== 1) {
-        date.setDate(date.getDate() + 1);
+    if (date.getDay() !== 1) {
+        date.setDate(date.getDate() + ((8 - date.getDay()) % 7));
     }
     date.setDate(date.getDate() + (week - 1) * 7);
     if (date.getFullYear() < year) {
