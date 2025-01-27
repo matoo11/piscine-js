@@ -10,9 +10,9 @@ function addWeek(date) {
 }
 
 function timeTravel({ date, hour, minute, second }) {
-    const date = new Date(date);
-    date.setHours(hour);
-    date.setMinutes(minute);
-    date.setSeconds(second);
-    return date;
+    const finalDate = new Date(date); 
+    finalDate.setHours(hour);
+    finalDate.setMinutes(minute);
+    finalDate.setSeconds(second);
+    return finalDate;
 }
