@@ -6,5 +6,6 @@ function countLeapYears(date) {
             leapcount++;
         }
     }
-    return leapcount;
+    return (leapcount-1);
 }
+// console.log(countLeapYears(new Date('1664-08-09')));
