@@ -1,6 +1,6 @@
 function dayOfTheYear(date) {
-    const firstday = new Date(date.getFullYear(), 0, 1);
-    const limit = date - firstday;
-    const days = Math.floor(limit / (1000 * 60 * 60 * 24)) + 1;
+    const firstDayOfYear = new Date(date.getFullYear(), 0, 1);
+    const diff = date - firstDayOfYear;  
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;  
     return days;
 }
