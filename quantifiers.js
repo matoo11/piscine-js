@@ -1,6 +1,6 @@
 function every(array, func) {
     for (let i = 0; i < array.length; i++) {
-        if (!func( i, array)) {
+        if (!func(array[i], i, array)) {
             return false;  
         }
     }
@@ -9,7 +9,7 @@ function every(array, func) {
 
 function some(array, func) {
     for (let i = 0; i < array.length; i++) {
-        if (func( i, array)) {
+        if (func(array[i], i, array)) {
             return true; 
         }
     }
@@ -18,7 +18,7 @@ function some(array, func) {
 
 function none(array, func) {
     for (let i = 0; i < array.length; i++) {
-        if (func( i, array)) {
+        if (func(array[i], i, array)) {
             return false;  
         }
     }
