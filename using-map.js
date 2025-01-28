@@ -7,13 +7,11 @@ function upperCasingStates(states) {
         state.split(" ").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" "));
 }
 
-function fahrenheitToCelsius(temps) {
-    return temps.map(temp => {
-        const trimmedTemp = temp.trim();
-        const celsius = Math.round((parseFloat(trimmedTemp) - 32) * (5 / 9));
-        return `${celsius}°C`;
-    });
-}
+const fahrenheitToCelsius = (arr) => arr.map(temp => {
+    const fahrenheit = parseInt(temp);
+    const celsius = Math.floor((fahrenheit - 32) * 5 / 9);
+    return `${celsius}°C`;
+});
 
 function trimTemp(obj) {
     return obj.map(item => ({
