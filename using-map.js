@@ -10,7 +10,7 @@ function upperCasingStates(states) {
 function fahrenheitToCelsius(temps) {
     return temps.map(temp => {
         const trimmedTemp = temp.trim();
-        const celsius = Math.round((parseFloat(trimmedTemp) - 32) * 5 / 9);
+        const celsius = Math.round((parseFloat(trimmedTemp) - 32) * (5 / 9));
         return `${celsius}°C`;
     });
 }
