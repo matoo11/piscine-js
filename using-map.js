@@ -1,21 +1,13 @@
 function citiesOnly(obj) {
     return obj.map(item => item.city.trim());
   }
-  
-  function upperCasingStates(obj) {
-    return obj.map(item => {
-      if (item.city && typeof item.city === 'string' && item.city.trim() !== '') {
-        return item.city.charAt(0).toUpperCase() + item.city.slice(1);
-      } else {
-        return ''; 
-      }
-    });
+  function upperCasingStates(states) {
+    return states.map((state) =>
+      state.split(" ") .map((word) => word.charAt(0).toUpperCase() + word.slice(1)) .join(" "));
   }
-  
   function fahrenheitToCelsius(obj) {
     return obj.map(item => ((parseFloat(item.temperature.trim()) - 32) * 5 / 9).toFixed(2));
   }
-  
   function trimTemp(obj) {
     let final = [];
     for (let i = 0; i < obj.length; i++) {
@@ -26,7 +18,6 @@ function citiesOnly(obj) {
     }
     return final;
   }
-  
   function tempForecasts(obj) {
     return obj.map(function (item) {
       const celsius = ((parseFloat(item.temperature.trim()) - 32) * 5 / 9).toFixed(2);
