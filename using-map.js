@@ -21,10 +21,17 @@ function trimTemp(arr) {
     });
 }
 
-function tempForecasts(obj) {
-    return obj.map(item => {
-        const celsius = Math.round((parseFloat(item.temperature.trim()) - 32) * 5 / 9);
-        const state = item.state.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-        return `${celsius}°Celsius in ${item.city}, ${state}`;
+function tempForecasts(arr) {
+    return arr.map((item) => {
+        return `${
+            Math.floor(
+                (Number(item.temperature.slice(0, -2)) - 32) * (5 / 9)
+            ).toString() + "°Celsius"
+        } in ${item.city}, ${item.state
+            .split(" ")
+            .map((word) => {
+                return word[0].toUpperCase() + word.slice(1);
+            })
+            .join(" ")}`;
     });
 }
