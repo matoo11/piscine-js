@@ -8,7 +8,11 @@ function upperCasingStates(states) {
 }
 
 function fahrenheitToCelsius(obj) {
-    return obj.map(item => `${Math.round((parseFloat(item.temperature.trim()) - 32) * 5 / 9)}°C`);
+    return obj.map(item => {
+        const temp = item.temperature ? item.temperature.trim() : '';
+        const celsius = temp ? Math.round((parseFloat(temp) - 32) * 5 / 9) : 'N/A';
+        return `${celsius}°C`;
+    });
 }
 
 function trimTemp(obj) {
