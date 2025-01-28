@@ -7,10 +7,7 @@ function filterStartVowel(arr) {
 }
 
 function filter5Vowels(arr) {
-    return arr.filter(str => {
-        const vowels = str.match(/[aeiouAEIOU]/g);
-        return vowels && vowels.length === 5;
-    });
+    return arr.filter((obj) => obj.match(/[aeiou]/gi).length >= 5);
 }
 
 function filter1DistinctVowel(arr) {
