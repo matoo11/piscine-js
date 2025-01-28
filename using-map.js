@@ -13,11 +13,12 @@ const fahrenheitToCelsius = (arr) => arr.map(temp => {
     return `${celsius}°C`;
 });
 
-function trimTemp(obj) {
-    return obj.map(item => ({
-        city: item.city,
-        temperature: item.temperature.trim().replace(/\s+/g, '')
-    }));
+
+function trimTemp(arr) {
+    return arr.map((item) => {
+        item.temperature = item.temperature.replaceAll(" ", "");
+        return item;
+    });
 }
 
 function tempForecasts(obj) {
