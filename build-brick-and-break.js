@@ -10,7 +10,7 @@ export function repair(...ids) {
     ids.forEach(function (id) {
         let brick = document.getElementById(id);
         if (brick.hasAttribute("data-foundation")) { 
-            brick.setAttribute("repaired", "in progress"); 
+            brick.setAttribute("data-repaired", "in progress"); 
         } else {
             brick.setAttribute("repaired", true); 
         }
