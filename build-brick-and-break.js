@@ -19,5 +19,5 @@ export function repair(...ids) {
 export function destroy() {
     let bricks = document.querySelectorAll("div");
     let lastBrick = bricks[bricks.length - 1];
-    lastBrick.remove();
+    lastBrick.parentNode.removeChild(lastBrick);
 }
