@@ -1,7 +1,7 @@
 import { styles } from "./pimp-my-style.data.js";
 let idx = 0;
 let state = true;
-export function pimp() {
+function pimp() {
     const button = document.querySelector("button.button");
     if (state) {
         if (idx < styles.length) {
@@ -19,4 +19,7 @@ export function pimp() {
         }
     }
 }
-document.querySelector("button.button").addEventListener("click", pimp);
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector("button.button").addEventListener("click", pimp);
+});
+export { pimp };
