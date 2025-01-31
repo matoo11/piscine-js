@@ -20,5 +20,8 @@ export function pimp() {
             button.classList.remove("unpimp");
         }
     }
+    if (idx === styles.length) {
+        button.classList.add("unpimp");
+    }
 }
 document.querySelector("button.button").addEventListener("click", pimp);
