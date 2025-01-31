@@ -10,6 +10,7 @@ export function generateColdShades() {
         const div = document.createElement("div");
         div.className = color;
         div.textContent = color;
+        document.body.appendChild(div);
     });
 }
 export function choseShade(shade) {
