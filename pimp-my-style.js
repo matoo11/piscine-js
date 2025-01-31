@@ -8,7 +8,7 @@ export function pimp() {
             button.classList.add(styles[idx++]);
         } else {
             state = false;
-            button.classList.remove("unpimp");
+            button.classList.add("unpimp");
         }
     } else {
         if (idx > 0) {
