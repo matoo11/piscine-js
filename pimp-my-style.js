@@ -5,7 +5,7 @@ export function pimp() {
     const button = document.querySelector("button.button");
     if (state) {
         if (idx < styles.length) {
-            button.classList.remove(styles[idx++]);
+            button.classList.add(styles[idx++]);
         } else {
             state = false;
             button.classList.remove("unpimp");
