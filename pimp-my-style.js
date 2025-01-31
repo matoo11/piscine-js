@@ -1,14 +1,14 @@
 import { styles } from "./pimp-my-style.data.js";
 let idx = 0;
-let isAdding = true;
+let state = true;
 export function pimp() {
     const button = document.querySelector("button.button");
-    if (isAdding) {
+    if (state) {
         if (idx < styles.length) {
             button.classList.add(styles[idx]);
             idx++;
         } else {
-            isAdding = false;
+            state = false;
             button.classList.add("unpimp");
         }
     } else {
@@ -16,7 +16,7 @@ export function pimp() {
             idx--;
             button.classList.remove(styles[idx]);
         } else {
-            isAdding = true;
+            state = true;
             button.classList.remove("unpimp");
         }
     }
