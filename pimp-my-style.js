@@ -1,25 +1,24 @@
 import { styles } from "./pimp-my-style.data.js";
 let idx = 0;
-let state = true;
-function pimp() {
+let isAdding = true;
+export function pimp() {
     const button = document.querySelector("button.button");
-    if (state) {
+    if (isAdding) {
         if (idx < styles.length) {
-            button.classList.add(styles[idx++]);
+            button.classList.add(styles[idx]);
+            idx++;
         } else {
-            state = false;
+            isAdding = false;
             button.classList.add("unpimp");
         }
     } else {
         if (idx > 0) {
-            button.classList.remove(styles[--idx]);
+            idx--;
+            button.classList.remove(styles[idx]);
         } else {
-            state = true;
+            isAdding = true;
             button.classList.remove("unpimp");
         }
     }
 }
-document.addEventListener("DOMContentLoaded", () => {
-    document.querySelector("button.button").addEventListener("click", pimp);
-});
-export { pimp };
+document.querySelector("button.button").addEventListener("click", pimp);
