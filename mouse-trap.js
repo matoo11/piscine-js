@@ -13,6 +13,7 @@ export const createCircle = () => {
         div.style.left = `${event.clientX - 25}px`;
         div.style.background = "white";
         document.body.appendChild(div);
+
         trapped =
             event.clientY + 25 < boxTop &&
             event.clientY - 25 > boxBottom &&
