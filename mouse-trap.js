@@ -5,11 +5,11 @@ class Circle {
     constructor(x, y) {
         this.x = x;
         this.y = y;
-        this.diameter = 50; 
-        this.isTrapped = false; 
-        this.HTML = null; 
-        this.draw(); 
-        circles.push(this); 
+        this.diameter = 50;
+        this.isTrapped = false;
+        this.HTML = null;
+        this.draw();
+        circles.push(this);
     }
 
     draw() {
@@ -25,9 +25,9 @@ class Circle {
     }
 
     move(x, y) {
-        this.trapped(); 
+        this.trapped();
         if (!this.isTrapped) {
-            this.updatePosition(x, y); 
+            this.updatePosition(x, y);
         } else {
             if (this.inRectangle(x, y)) {
                 this.updatePosition(x, y);
@@ -50,19 +50,19 @@ class Circle {
 
     trapped() {
         this.isTrapped =
-            this.x > box.x &&
-            this.x + this.diameter < box.x + box.width &&
-            this.y > box.y &&
-            this.y + this.diameter < box.y + box.height;
+            this.x >= box.x &&
+            this.x + this.diameter <= box.x + box.width &&
+            this.y >= box.y &&
+            this.y + this.diameter <= box.y + box.height;
         this.HTML.style.background = this.isTrapped ? "var(--purple)" : "white";
     }
 
     inRectangle(x, y) {
         return (
-            x > box.x &&
-            x + this.diameter < box.x + box.width &&
-            y > box.y &&
-            y + this.diameter < box.y + box.height
+            x >= box.x &&
+            x + this.diameter <= box.x + box.width &&
+            y >= box.y &&
+            y + this.diameter <= box.y + box.height
         );
     }
 }
@@ -76,26 +76,26 @@ class Box {
         this.HTML.style.left = "50%";
         this.HTML.style.transform = "translate(-50%, -50%)";
         document.body.appendChild(this.HTML);
-        this.updateDimensions(); 
+        this.updateDimensions();
         window.addEventListener("resize", () => this.updateDimensions());
     }
 
     updateDimensions() {
-        this.x = this.HTML.offsetLeft - this.HTML.offsetWidth / 2 - 1; 
-        this.y = this.HTML.offsetTop - this.HTML.offsetHeight / 2 - 1;
-        this.width = this.HTML.offsetWidth + 1;
-        this.height = this.HTML.offsetHeight + 1;
+        this.x = this.HTML.offsetLeft - this.HTML.offsetWidth / 2; 
+        this.y = this.HTML.offsetTop - this.HTML.offsetHeight / 2;
+        this.width = this.HTML.offsetWidth;
+        this.height = this.HTML.offsetHeight;
     }
 }
 
 function createCircle(event) {
     if (!event || !box) return;
-    new Circle(event.clientX - 25, event.clientY - 25); 
+    new Circle(event.clientX - 25, event.clientY - 25);
 }
 
 function moveCircle(event) {
     if (!event || circles.length === 0 || !box) return;
-    circles[circles.length - 1].move(event.clientX - 25, event.clientY - 25); 
+    circles[circles.length - 1].move(event.clientX - 25, event.clientY - 25);
 }
 
 function setBox() {
