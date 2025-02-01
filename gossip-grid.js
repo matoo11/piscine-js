@@ -17,12 +17,17 @@ function createForm() {
         const gossip = textarea.value.trim();
         if (gossip) {
             gossips.unshift(gossip);
+            clearGossips();
             textarea.value = "";
             renderGossips();
         }
     });
     data.append(textarea, button);
     document.body.appendChild(data);
+}
+
+function clearGossips() {
+    document.querySelectorAll(".gossip:not(data)").forEach(card => card.remove());
 }
 
 function renderGossips() {
