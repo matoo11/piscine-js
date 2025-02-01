@@ -1,19 +1,25 @@
 export function pick() {
-    const svg = document.createElement('div');
-    svg.setAttribute('height', window.innerHeight);
-    svg.setAttribute('width', window.innerWidth);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttributeNS(null, 'height', window.innerHeight);
+    svg.setAttributeNS(null, 'width', window.innerWidth);
 
-    const linex = document.createElement('div');
-    linex.id = 'axisY';
-    linex.style.width = '1px';
-    linex.style.height = '100%';
-    linex.style.backgroundColor = 'white';
+    const linex = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    linex.setAttributeNS(null, 'id', 'axisY');
+    linex.setAttributeNS(null, 'x1', 0);
+    linex.setAttributeNS(null, 'y1', 0);
+    linex.setAttributeNS(null, 'x2', 0);
+    linex.setAttributeNS(null, 'y2', 0);
+    linex.style.stroke = "white";
+    linex.style.strokeWidth = 1;
 
-    const liney = document.createElement('div');
-    liney.id = 'axisX';
-    liney.style.width = '100%';
-    liney.style.height = '1px';
-    liney.style.backgroundColor = 'white';
+    const liney = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    liney.setAttributeNS(null, 'id', 'axisX');
+    liney.setAttributeNS(null, 'x1', 0);
+    liney.setAttributeNS(null, 'y1', 0);
+    liney.setAttributeNS(null, 'x2', 0);
+    liney.setAttributeNS(null, 'y2', 0);
+    liney.style.stroke = "white";
+    liney.style.strokeWidth = 1;
 
     svg.appendChild(liney);
     svg.appendChild(linex);
@@ -29,8 +35,13 @@ export function pick() {
         updateText('hsl', `hsl(${x}, 50%, ${y}%)`, e.clientX + 10, e.clientY);
         updateText('luminosity', `${y}<br>luminosity`, e.clientX + 10, e.clientY + 30);
 
-        linex.style.left = `${e.clientX}px`;
-        liney.style.top = `${e.clientY}px`;
+        linex.setAttributeNS(null, 'x2', window.innerWidth);
+        linex.setAttributeNS(null, 'y1', e.clientY);
+        linex.setAttributeNS(null, 'y2', e.clientY);
+
+        liney.setAttributeNS(null, 'x1', e.clientX);
+        liney.setAttributeNS(null, 'x2', e.clientX);
+        liney.setAttributeNS(null, 'y2', window.innerHeight);
     });
 
     document.addEventListener("click", e => {
