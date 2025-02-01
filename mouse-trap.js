@@ -6,7 +6,7 @@ class Circle {
         this.x = x;
         this.y = y;
         this.diameter = 50;
-        this.isTrapped = false; 
+        this.isTrapped = false;
         this.HTML = null;
         this.draw();
         circles.push(this);
