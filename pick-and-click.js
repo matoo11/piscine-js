@@ -26,14 +26,14 @@ export function pick() {
     document.body.appendChild(svg);
 
     document.addEventListener("mousemove", e => {
-        const x = e.clientX;
-        const y = e.clientY;
+        const x = (e.clientX / window.innerWidth) * 360;
+        const y = (e.clientY / window.innerHeight) * 100;
 
-        document.body.style.background = `rgb(${x}, ${y}, 0)`;
+        document.body.style.background = `hsl(${x}, 50%, ${y}%)`;
 
-        updateText('hue', `hue<br>${x}`, e.clientX + 10, e.clientY - 30);
-        updateText('hsl', `hsl(${x}, 50%, ${y}%)`, e.clientX + 10, e.clientY);
-        updateText('luminosity', `${y}<br>luminosity`, e.clientX + 10, e.clientY + 30);
+        updateText('hue', `hue<br>${Math.round(x)}`, e.clientX + 10, e.clientY - 30);
+        updateText('hsl', `hsl(${Math.round(x)}, 50%, ${Math.round(y)}%)`, e.clientX + 10, e.clientY);
+        updateText('luminosity', `${Math.round(y)}<br>luminosity`, e.clientX + 10, e.clientY + 30);
 
         linex.setAttributeNS(null, 'x2', window.innerWidth);
         linex.setAttributeNS(null, 'y1', e.clientY);
