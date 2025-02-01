@@ -5,7 +5,7 @@ class Circle {
         this.x = x;
         this.y = y;
         this.diameter = 50;
-        this.isTrapped = false;
+        this.Trapped = false;
         this.HTML = null;
         this.draw();
         circles.push(this);
@@ -22,7 +22,7 @@ class Circle {
     }
     move(x, y) {
         this.trapped();
-        if (!this.isTrapped) {
+        if (!this.Trapped) {
             this.x = x;
             this.y = y;
             this.HTML.style.top = this.y + "px";
@@ -51,10 +51,10 @@ class Circle {
             this.y > box.y &&
             this.y + this.diameter < box.y + box.height
         ) {
-            this.isTrapped = true;
+            this.Trapped = true;
             this.HTML.style.background = "var(--purple)";
         } else {
-            this.isTrapped = false;
+            this.Trapped = false;
             this.HTML.style.background = "white";
         }
     }
@@ -99,7 +99,7 @@ document.body.addEventListener("mousemove", (event) => {
 });
 function createCircle(event) {
     if (event === undefined || !box) return;
-    new Circle(event.clientX - 25, event.clientY - 25);zx
+    new Circle(event.clientX - 25, event.clientY - 25);
 }
 function moveCircle(event) {
     if (event === undefined || circles.length === 0 || !box) return;
