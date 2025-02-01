@@ -1,58 +1,74 @@
-let trapped = false;
-const boxLeft = window.innerWidth / 2 - (window.innerWidth / 4 / 2);
-const boxRight = window.innerWidth / 2 + (window.innerWidth / 4 / 2);
-const boxTop = window.innerHeight / 2 + (window.innerHeight / 4 / 2);
-const boxBottom = window.innerHeight / 2 - (window.innerHeight / 4 / 2);
+let element;
+let inbox = true;
+let x;
+let y;
+let newcircle;
 
-export const createCircle = () => {
-    document.addEventListener("click", (event) => {
-        const div = document.createElement("div");
-        div.className = "circle";
-        div.style.position = "absolute";
-        div.style.top = `${event.clientY - 25}px`;
-        div.style.left = `${event.clientX - 25}px`;
-        div.style.background = "white";
-        document.body.appendChild(div);
-
-        trapped =
-            event.clientY + 25 < boxTop &&
-            event.clientY - 25 > boxBottom &&
-            event.clientX - 25 > boxLeft &&
-            event.clientX + 25 < boxRight;
-        if (trapped) div.style.background = "var(--purple)";
-    });
-};
-
-export const moveCircle = () => {
-    document.addEventListener("mousemove", (event) => {
-        const circles = document.getElementsByClassName("circle");
-        if (circles.length === 0) return;
-
-        const lastCircle = circles[circles.length - 1];
-
-        trapped =
-            event.clientY + 25 < boxTop &&
-            event.clientY - 25 > boxBottom &&
-            event.clientX - 25 > boxLeft &&
-            event.clientX + 25 < boxRight;
-        if (trapped) lastCircle.style.background = "var(--purple)";
-
-        let xDisplace = 0,
-            yDisplace = 0;
-        if (trapped) {
-            if (event.clientX - 26 < boxLeft) xDisplace = event.clientX - boxLeft - 25 - 1;
-            if (event.clientX + 26 > boxRight) xDisplace = event.clientX - boxRight + 25 + 1;
-            if (event.clientY - 26 < boxBottom) yDisplace = event.clientY - boxBottom - 25 - 1;
-            if (event.clientY + 26 > boxTop) yDisplace = event.clientY - boxTop + 25 + 1;
+export function createCircle() {
+    addEventListener("click", function () {
+        newcircle = document.createElement("div");
+        newcircle.className = "circle";
+        if (inbox) {
+            newcircle.style.background = "white";
+            newcircle.style.left = x;
+            newcircle.style.top = y;
+        } else {
+            newcircle.style.background = 'var(--purple)';
+            newcircle.style.left = x;
+            newcircle.style.top = y;
         }
-
-        lastCircle.style.left = `${event.clientX - 25 - xDisplace}px`;
-        lastCircle.style.top = `${event.clientY - 25 - yDisplace}px`;
+        document.body.appendChild(newcircle);
+        inbox = true;
     });
-};
+}
 
-export const setBox = () => {
-    const box = document.createElement("div");
-    box.className = "box";
-    document.body.appendChild(box);
-};
+export function moveCircle() {
+    addEventListener("mousemove", e => {
+        document.querySelectorAll(".circleRem").forEach((elem) => {
+            elem.remove();
+        });
+        x = e.clientX - 25 + "px";
+        y = e.clientY - 25 + "px";
+        let newCircle = document.createElement("div");
+        newCircle.className = "circle";
+        newCircle.classList.add("circleRem");
+        if (inbox) {
+            newCircle.style.background = "white";
+        } else {
+            newCircle.style.background = 'var(--purple)';
+        }
+        newCircle.style.left = e.clientX - 25 + "px";
+        newCircle.style.top = e.clientY - 25 + "px";
+
+        document.body.appendChild(newCircle);
+        if ((e.clientX >= element.getBoundingClientRect().left + 25 && e.clientX <= element.getBoundingClientRect().right - 25) && (e.clientY >= element.getBoundingClientRect().top + 25 && e.clientY <= element.getBoundingClientRect().bottom - 25)) {
+            document.querySelector(".circle").style.background = 'var(--purple)';
+            inbox = false;
+        }
+        if (!inbox) {
+            if (e.clientX - 25 < element.getBoundingClientRect().left) {
+                newCircle.style.left = element.getBoundingClientRect().left + "px";
+                document.querySelector(".circle").style.background = 'var(--purple)';
+            }
+            if (e.clientX + 25 > element.getBoundingClientRect().right) {
+                newCircle.style.left = element.getBoundingClientRect().right - 50 + "px";
+                document.querySelector(".circle").style.background = 'var(--purple)';
+            }
+            if (e.clientY - 25 < element.getBoundingClientRect().top) {
+                newCircle.style.top = element.getBoundingClientRect().top + "px";
+                document.querySelector(".circle").style.background = 'var(--purple)';
+            }
+            if (e.clientY + 25 > element.getBoundingClientRect().bottom) {
+                newCircle.style.top = element.getBoundingClientRect().bottom - 50 + "px";
+                document.querySelector(".circle").style.background = 'var(--purple)';
+            }
+        }
+    });
+}
+
+export function setBox() {
+    element = document.createElement("div");
+    element.className = "box";
+    document.body.appendChild(element);
+    console.log(element.getBoundingClientRect().bottom);
+}
