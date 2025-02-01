@@ -18,6 +18,8 @@ class Circle {
         this.HTML.style.position = "absolute";
         this.HTML.style.top = `${this.y}px`;
         this.HTML.style.left = `${this.x}px`;
+        this.HTML.style.width = `${this.diameter}px`;
+        this.HTML.style.height = `${this.diameter}px`;
         this.HTML.style.background = "white";
         document.body.appendChild(this.HTML);
     }
@@ -77,6 +79,7 @@ class Box {
         this.updateDimensions(); 
         window.addEventListener("resize", () => this.updateDimensions());
     }
+
     updateDimensions() {
         this.x = this.HTML.offsetLeft - this.HTML.offsetWidth / 2 - 1; 
         this.y = this.HTML.offsetTop - this.HTML.offsetHeight / 2 - 1;
@@ -99,4 +102,11 @@ function setBox() {
     box = new Box();
 }
 
-export { createCircle, moveCircle, setBox };
+function getCirclesPos() {
+    return circles.map(circle => [circle.x, circle.y]);
+}
+
+document.addEventListener('click', createCircle);
+document.addEventListener('mousemove', moveCircle);
+
+export { createCircle, moveCircle, setBox, getCirclesPos };
