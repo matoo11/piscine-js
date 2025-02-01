@@ -81,28 +81,28 @@ class Box {
         this.HTML.style.left = "50%";
         this.HTML.style.transform = "translate(-50%, -50%)";
         document.body.appendChild(this.HTML);
+        this.updateDimensions();
+        window.addEventListener("resize", () => this.updateDimensions());
+    }
+    updateDimensions() {
         this.x = this.HTML.offsetLeft - this.HTML.offsetWidth / 2 - 1; 
         this.y = this.HTML.offsetTop - this.HTML.offsetHeight / 2 - 1;
         this.width = this.HTML.offsetWidth + 1; 
         this.height = this.HTML.offsetHeight + 1;
     }
 }
-
 document.body.addEventListener("click", (event) => {
     createCircle(event);
 });
-
 document.body.addEventListener("mousemove", (event) => {
     moveCircle(event);
 });
-
 function createCircle(event) {
-    if (event === undefined) return;
-    new Circle(event.clientX - 25, event.clientY - 25);
+    if (event === undefined || !box) return;
+    new Circle(event.clientX - 25, event.clientY - 25);zx
 }
-
 function moveCircle(event) {
-    if (event === undefined || circles.length === 0) return;
+    if (event === undefined || circles.length === 0 || !box) return;
     circles[circles.length - 1].move(event.clientX - 25, event.clientY - 25);
 }
 
