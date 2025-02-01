@@ -1,6 +1,5 @@
 var circles = [];
 var box;
-
 class Circle {
     constructor(x, y) {
         this.x = x;
@@ -11,7 +10,6 @@ class Circle {
         this.draw();
         circles.push(this);
     }
-
     draw() {
         this.HTML = document.createElement("div");
         this.HTML.classList.add("circle");
@@ -19,35 +17,33 @@ class Circle {
         this.HTML.style.top = this.y + "px";
         this.HTML.style.left = this.x + "px";
         this.HTML.style.background = "white";
-        this.trapped(); 
+        this.trapped();
         document.body.appendChild(this.HTML);
     }
-
     move(x, y) {
-        this.trapped(); 
+        this.trapped();
         if (!this.isTrapped) {
             this.x = x;
             this.y = y;
             this.HTML.style.top = this.y + "px";
             this.HTML.style.left = this.x + "px";
         } else {
-            if (this.inRectangle(x, y)) {
+            if (this.inReactangle(x, y)) {
                 this.x = x;
                 this.y = y;
                 this.HTML.style.top = this.y + "px";
                 this.HTML.style.left = this.x + "px";
             } else {
-                if (this.inRectangle(x, this.y)) {
+                if (this.inReactangle(x, this.y)) {
                     this.x = x;
                     this.HTML.style.left = this.x + "px";
-                } else if (this.inRectangle(this.x, y)) {
+                } else if (this.inReactangle(this.x, y)) {
                     this.y = y;
                     this.HTML.style.top = this.y + "px";
                 }
             }
         }
     }
-
     trapped() {
         if (
             this.x > box.x &&
@@ -61,15 +57,17 @@ class Circle {
             this.isTrapped = false;
             this.HTML.style.background = "white";
         }
-    }
-
-    inRectangle(x, y) {
-        return (
+    } inReactangle(x, y) {
+        if (
             x > box.x &&
             x + this.diameter < box.x + box.width &&
             y > box.y &&
             y + this.diameter < box.y + box.height
-        );
+        ) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
 
@@ -82,11 +80,6 @@ class Box {
         this.HTML.style.left = "50%";
         this.HTML.style.transform = "translate(-50%, -50%)";
         document.body.appendChild(this.HTML);
-        this.updateDimensions();
-        window.addEventListener("resize", () => this.updateDimensions());
-    }
-
-    updateDimensions() {
         this.x = this.HTML.offsetLeft - this.HTML.offsetWidth / 2 - 1;
         this.y = this.HTML.offsetTop - this.HTML.offsetHeight / 2 - 1;
         this.width = this.HTML.offsetWidth + 1;
@@ -94,22 +87,22 @@ class Box {
     }
 }
 
-document.body.addEventListener("click", (event) => {
-    createCircle(event);
+document.body.addEventListener("click", (e) => {
+    createCircle(e);
 });
 
-document.body.addEventListener("mousemove", (event) => {
-    moveCircle(event);
+document.body.addEventListener("mousemove", (e) => {
+    moveCircle(e);
 });
 
-function createCircle(event) {
-    if (event === undefined || !box) return;
-    new Circle(event.clientX - 25, event.clientY - 25);
+function createCircle(e) {
+    if (e === undefined) return;
+    new Circle(e.clientX - 25, e.clientY - 25);
 }
 
-function moveCircle(event) {
-    if (event === undefined || circles.length === 0 || !box) return;
-    circles[circles.length - 1].move(event.clientX - 25, event.clientY - 25);
+function moveCircle(e) {
+    if (e === undefined || circles.length === 0) return;
+    circles[circles.length - 1].move(e.clientX - 25, e.clientY - 25);
 }
 
 function setBox() {
