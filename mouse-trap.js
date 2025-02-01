@@ -1,5 +1,6 @@
 var circles = [];
 var box;
+
 class Circle {
     constructor(x, y) {
         this.x = x;
