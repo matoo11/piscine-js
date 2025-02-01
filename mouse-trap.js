@@ -1,5 +1,6 @@
-var circles = [];
-var box;
+let circles = [];
+let box;
+
 class Circle {
     constructor(x, y) {
         this.x = x;
@@ -10,64 +11,58 @@ class Circle {
         this.draw();
         circles.push(this);
     }
+
     draw() {
         this.HTML = document.createElement("div");
         this.HTML.classList.add("circle");
         this.HTML.style.position = "absolute";
-        this.HTML.style.top = this.y + "px";
-        this.HTML.style.left = this.x + "px";
+        this.HTML.style.top = `${this.y}px`;
+        this.HTML.style.left = `${this.x}px`;
         this.HTML.style.background = "white";
         this.trapped();
         document.body.appendChild(this.HTML);
     }
+
     move(x, y) {
         this.trapped();
         if (!this.isTrapped) {
-            this.x = x;
-            this.y = y;
-            this.HTML.style.top = this.y + "px";
-            this.HTML.style.left = this.x + "px";
+            this.updatePosition(x, y);
         } else {
-            if (this.inReactangle(x, y)) {
-                this.x = x;
-                this.y = y;
-                this.HTML.style.top = this.y + "px";
-                this.HTML.style.left = this.x + "px";
+            if (this.inRectangle(x, y)) {
+                this.updatePosition(x, y);
             } else {
-                if (this.inReactangle(x, this.y)) {
-                    this.x = x;
-                    this.HTML.style.left = this.x + "px";
-                } else if (this.inReactangle(this.x, y)) {
-                    this.y = y;
-                    this.HTML.style.top = this.y + "px";
+                if (this.inRectangle(x, this.y)) {
+                    this.updatePosition(x, this.y);
+                } else if (this.inRectangle(this.x, y)) {
+                    this.updatePosition(this.x, y);
                 }
             }
         }
     }
+
+    updatePosition(x, y) {
+        this.x = x;
+        this.y = y;
+        this.HTML.style.top = `${this.y}px`;
+        this.HTML.style.left = `${this.x}px`;
+    }
+
     trapped() {
-        if (
+        this.isTrapped =
             this.x > box.x &&
             this.x + this.diameter < box.x + box.width &&
             this.y > box.y &&
-            this.y + this.diameter < box.y + box.height
-        ) {
-            this.isTrapped = true;
-            this.HTML.style.background = "var(--purple)";
-        } else {
-            this.isTrapped = false;
-            this.HTML.style.background = "white";
-        }
-    } inReactangle(x, y) {
-        if (
+            this.y + this.diameter < box.y + box.height;
+        this.HTML.style.background = this.isTrapped ? "var(--purple)" : "white";
+    }
+
+    inRectangle(x, y) {
+        return (
             x > box.x &&
             x + this.diameter < box.x + box.width &&
             y > box.y &&
             y + this.diameter < box.y + box.height
-        ) {
-            return true;
-        } else {
-            return false;
-        }
+        );
     }
 }
 
@@ -80,6 +75,11 @@ class Box {
         this.HTML.style.left = "50%";
         this.HTML.style.transform = "translate(-50%, -50%)";
         document.body.appendChild(this.HTML);
+        this.updateDimensions();
+        window.addEventListener("resize", () => this.updateDimensions());
+    }
+
+    updateDimensions() {
         this.x = this.HTML.offsetLeft - this.HTML.offsetWidth / 2 - 1;
         this.y = this.HTML.offsetTop - this.HTML.offsetHeight / 2 - 1;
         this.width = this.HTML.offsetWidth + 1;
@@ -87,22 +87,22 @@ class Box {
     }
 }
 
-document.body.addEventListener("click", (e) => {
-    createCircle(e);
+document.body.addEventListener("click", (event) => {
+    createCircle(event);
 });
 
-document.body.addEventListener("mousemove", (e) => {
-    moveCircle(e);
+document.body.addEventListener("mousemove", (event) => {
+    moveCircle(event);
 });
 
-function createCircle(e) {
-    if (e === undefined) return;
-    new Circle(e.clientX - 25, e.clientY - 25);
+function createCircle(event) {
+    if (!event || !box) return;
+    new Circle(event.clientX - 25, event.clientY - 25);
 }
 
-function moveCircle(e) {
-    if (e === undefined || circles.length === 0) return;
-    circles[circles.length - 1].move(e.clientX - 25, e.clientY - 25);
+function moveCircle(event) {
+    if (!event || circles.length === 0 || !box) return;
+    circles[circles.length - 1].move(event.clientX - 25, event.clientY - 25);
 }
 
 function setBox() {
