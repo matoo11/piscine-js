@@ -1,12 +1,12 @@
-import { location } from './data.js';
+import { places } from './data.js';
 
 export function explore() {
-    location.forEach(place => {
+    places.forEach(place => {
         const box = document.createElement("box");
         const formattedName = place.name.split(',')[0].toLowerCase().split(' ').join('-');
         box.style.backgroundImage = `url(./images/${formattedName}.jpg)`;
         box.style.backgroundSize = "100%";
-        box.classList.add("location");
+        box.classList.add("places");
 
         const link = document.createElement('a');
         link.innerHTML = `${place.name} ${place.coordinates}`;
@@ -15,6 +15,6 @@ export function explore() {
         box.appendChild(link);
         document.body.appendChild(box);
     });
-    const final = location[2].name.split(',')[0].toLowerCase().split(' ').join('-');
+    const final = places[2].name.split(',')[0].toLowerCase().split(' ').join('-');
     console.log(final);
 }
