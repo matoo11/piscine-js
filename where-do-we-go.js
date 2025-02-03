@@ -11,5 +11,6 @@ export function explore() {
         section.appendChild(link)
         document.body.appendChild(section)
     }
+    
     console.log(places[2].name.split(',')[0].toLowerCase().split(' ').join('-'))
 }
