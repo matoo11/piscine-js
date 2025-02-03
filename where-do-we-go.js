@@ -1,20 +1,20 @@
 import { location } from './data.js';
-export function discover() {
-    location.forEach(destination => {
-        const box = document.createElement("section");
-        const photoUrl = `./images/${destination.name.split(',')[0].toLowerCase().split(' ').join('-')}.jpg`;
-        box.style.backgroundImage = `url(${photoUrl})`;
+
+export function explore() {
+    location.forEach(place => {
+        const box = document.createElement("box");
+        const formattedName = place.name.split(',')[0].toLowerCase().split(' ').join('-');
+        box.style.backgroundImage = `url(./images/${formattedName}.jpg)`;
         box.style.backgroundSize = "100%";
-        box.className = "spot";
+        box.classList.add("location");
 
-        const destination = document.createElement('a');
-        destination.innerHTML = `${destination.name} ${destination.coordinates}`;
-        destination.style.color = destination.color;
+        const link = document.createElement('a');
+        link.innerHTML = `${place.name} ${place.coordinates}`;
+        link.style.color = place.color;
 
-        box.appendChild(destination);
+        box.appendChild(link);
         document.body.appendChild(box);
     });
-
     const final = location[2].name.split(',')[0].toLowerCase().split(' ').join('-');
     console.log(final);
 }
