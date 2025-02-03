@@ -9,8 +9,7 @@ export function explore() {
 
     places.forEach(place => {
         const section = document.createElement("section");
-        const placeName = place.name.split(',')[0].toLowerCase().split(' ').join('-');
-        
+        const placeName = place.name.split(',')[0].toLowerCase().split(' ').join('-').replace(/[^a-z0-9\-]/g, '');
         section.style.backgroundImage = `url(./where-do-we-go_images/${placeName}.jpg)`;
         section.style.backgroundSize = "cover";
 
