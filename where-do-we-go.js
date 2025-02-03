@@ -1,4 +1,4 @@
-import { places } from './data.js';
+import { places } from './where-do-we-go.data.js';
 export function explore() {
     for (let i = 0; i < places.length; i++) {
         let section = document.createElement("section")
@@ -11,6 +11,6 @@ export function explore() {
         section.appendChild(link)
         document.body.appendChild(section)
     }
-    
+
     console.log(places[2].name.split(',')[0].toLowerCase().split(' ').join('-'))
 }
