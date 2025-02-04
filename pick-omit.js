@@ -21,7 +21,7 @@ function omit(obj, data) {
             final[dta] = obj[dta];
         }
     }
-    return fina;
+    return final;
 }
 
 // const obj = { a: 1, b: 2, c: 3, d: 4 };
