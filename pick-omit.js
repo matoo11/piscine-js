@@ -17,7 +17,7 @@ function omit(obj, data) {
     }
     let final = {};
     for (let dta in obj) {
-        if (!data.includes(dta)) {
+        if (Object.hasOwn(obj, dta) && !data.includes(dta)) {
             final[dta] = obj[dta];
         }
     }
