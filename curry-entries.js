@@ -103,11 +103,13 @@ function filterEntries(filterFunc) {
     };
 }
 
-function selectForceUsers(data) {
-    return filterEntries(function ([k, v]) {
+export function selectForceUsers(data) {
+    const filteredData = filterEntries(function ([k, v]) {
         return v.isForceUser;
     })(data);
+    return filteredData;
 }
+
 
 function calculateTotalScore(data, init) {
     return accumulateEntries(function (total, [k, v]) {
