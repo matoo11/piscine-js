@@ -79,6 +79,12 @@ function reduceCurry(func) {
     };
 }
 
+function filterCurry(filterFunc) {
+    return function (data) {
+        return Object.fromEntries(Object.entries(data).filter(filterFunc));
+    };
+}
+
 function transformEntries(func) {
     return function (data) {
         return Object.fromEntries(Object.entries(data).map(func));
