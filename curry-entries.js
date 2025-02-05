@@ -104,12 +104,12 @@ function filterEntries(filterFunc) {
 }
 
 export function selectForceUsers(data) {
-    const filteredData = filterEntries(function ([k, v]) {
+    const filter = filterEntries(function ([k, v]) {
         return v.isForceUser;
     })(data);
-    return filteredData;
+    console.log(filter);  
+    return filter;
 }
-
 
 function calculateTotalScore(data, init) {
     return accumulateEntries(function (total, [k, v]) {
