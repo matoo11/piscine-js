@@ -73,6 +73,12 @@ function mapCurry(func) {
     };
 }
 
+function reduceCurry(func) {
+    return function (data, init) {
+        return Object.entries(data).reduce(func, init);
+    };
+}
+
 function transformEntries(func) {
     return function (data) {
         return Object.fromEntries(Object.entries(data).map(func));
