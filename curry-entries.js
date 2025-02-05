@@ -127,3 +127,9 @@ function computeAverageScore(data) {
         return [k, newValue];
     })(data);
 }
+
+function reduceScore(data, init) {
+    return Object.entries(data).reduce((total, [_, v]) => {
+        return total + v.shootingScore + v.pilotingScore;
+    }, init);
+}
