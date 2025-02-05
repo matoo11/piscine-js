@@ -2,6 +2,8 @@ function replica(final, ...alldata) {
     alldata.forEach(dta => {
         const arr = [{ res: final, values: dta }];
         while (arr.length) {
+            if (typeof dta !== 'object' || dta === null)
+            return;
             const { res, values } = arr.pop();
             Object.keys(values).forEach(k => {
                 const data = values[k];
