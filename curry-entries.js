@@ -67,6 +67,12 @@ function mergeObjects(obj) {
     };
 }
 
+function mapCurry(func) {
+    return function (data) {
+        return Object.fromEntries(Object.entries(data).map(func));
+    };
+}
+
 function transformEntries(func) {
     return function (data) {
         return Object.fromEntries(Object.entries(data).map(func));
@@ -105,7 +111,7 @@ function filterHighScorers(data) {
 
 function computeAverageScore(data) {
     return transformEntries(function ([k, v]) {
-        let newValue = { ...v, averageScore: (v.shootingScore + v.pilotingScore) / 2 }; // Fixed formula
+        let newValue = { ...v, averageScore: (v.shootingScore + v.pilotingScore) / 2 };
         return [k, newValue];
     })(data);
 }
