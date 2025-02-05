@@ -39,7 +39,7 @@ function totalCalories(obj) {
 
 function lowCarbs(obj) {
     return filterEntries(obj, ([k, v]) => {
-        if ((nutritionDB[k].carbs / 100) * v >= 50) {
+        if ((nutritionDB[k].carbs / 100) * v <= 50) {
             return true;
         }
         return false;
