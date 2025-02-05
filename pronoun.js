@@ -8,9 +8,10 @@ function pronoun(str) {
             if (!final[word]) {
                 final[word] = { word: [], count: 0 };
             }
-            final[word].count+=1;
+            final[word].count += 1;
             if (i + 1 < arr.length && !pronoun.includes(arr[i + 1])) {
-                final[word].word.push(arr[i + 1]);
+                const filter = arr[i + 1].replace(/[^\w]/g, '');
+                final[word].word.push(filter);
             }
         }
     }
