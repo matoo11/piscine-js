@@ -14,4 +14,4 @@ function deepCopy(input) {
     }
 }
 // console.log(deepCopy("ali"))
-// console.log(deepCopy({ name: "jaffarb7la" }))
+// console.log(deepCopy({ name: "jaffarb7la" })) 
