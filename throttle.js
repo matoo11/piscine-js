@@ -13,27 +13,29 @@ function throttle(func, interval) {
 function opThrottle(func, wait, options = {}) {
     let timer = null;
     let lastCall = null;
-  
-    return function throttll(...inp) {
-      if (!timer) {
-        if (options.leading) {
-          func.apply(this, inp);
+    
+    return function throttled(...inp) {
+        if (!timer) {
+            if (options.leading !== false) {
+                func.apply(this, inp);
+            } else {
+                lastCall = { inp, context: this };
+            }
+            startTimer();
+        } else {
+            lastCall = { inp, context: this };
         }
-        startTimer();
-      } else {
-        lastCall = { inp, context: this };
-      }
     };
-      function startTimer() {
-      timer = setTimeout(() => {
-        timer = null;
-        if (lastCall && options.trailing) {
-          func.apply(lastCall.context, lastCall.inp);
-        }
-        lastCall = null;
-      }, wait);
+    function startTimer() {
+        timer = setTimeout(() => {
+            timer = null;
+            if (lastCall && options.trailing !== false) {
+                func.apply(lastCall.context, lastCall.inp);
+                lastCall = null; 
+            }
+        }, wait);
     }
-  }
+}
 
 
 //   const func = () => console.log('Hello');
