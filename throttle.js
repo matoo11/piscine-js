@@ -8,18 +8,22 @@ function throttle(func, interval) {
         }
     };
 }
+
 function opThrottle(func, wait, options = {}) {
     let timer = null;
     let lastCall = null;
 
-    return function throttll(...inp) {
+    return function throttled(...inp) {
+        const context = this;
         if (!timer) {
             if (options.leading) {
-                func.apply(this, inp);
+                func.apply(context, inp);
+            } else {
+                lastCall = { inp, context };
             }
             startTimer();
         } else {
-            lastCall = { inp, context: this };
+            lastCall = { inp, context };
         }
     };
     function startTimer() {
