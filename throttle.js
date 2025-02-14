@@ -25,14 +25,14 @@ function opThrottle(func, wait, options = {}) {
       }
     };
     function startTimer() {
-      timer = setTimeout(() => {
-        timer = null;
-        if (lastCall && options.trailing) {
-          func.apply(lastCall.context, lastCall.inp);
-          lastCall = null; 
-        }
-      }, wait);
-    }
+        timer = setTimeout(() => {
+          timer = null;
+          if (lastCall && options.trailing) {
+            func.apply(lastCall.context, lastCall.inp);
+          }
+          lastCall = null;
+        }, wait);
+      }
   }
 
 
