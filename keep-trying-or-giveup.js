@@ -25,6 +25,7 @@ function timeout(delay = 0, callback = async () => {}) {
                     resolve(final);
                 })
                 .catch((error) => {
+                    clearTimeout(timer)
                     reject(error);
                 });
         });
