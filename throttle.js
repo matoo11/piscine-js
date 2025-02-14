@@ -1,6 +1,5 @@
 function throttle(func, interval) {
     let state = true;
-
     return (...inp) => {
         if (state) {
             state = false;
@@ -9,17 +8,14 @@ function throttle(func, interval) {
         }
     };
 }
-
 function opThrottle(func, wait, options = {}) {
     let timer = null;
     let lastCall = null;
-    
-    return function throttled(...inp) {
+
+    return function throttll(...inp) {
         if (!timer) {
-            if (options.leading !== false) {
+            if (options.leading) {
                 func.apply(this, inp);
-            } else {
-                lastCall = { inp, context: this };
             }
             startTimer();
         } else {
@@ -29,10 +25,10 @@ function opThrottle(func, wait, options = {}) {
     function startTimer() {
         timer = setTimeout(() => {
             timer = null;
-            if (lastCall && options.trailing !== false) {
+            if (lastCall && options.trailing) {
                 func.apply(lastCall.context, lastCall.inp);
-                lastCall = null; 
             }
+            lastCall = null;
         }, wait);
     }
 }
@@ -43,8 +39,6 @@ function opThrottle(func, wait, options = {}) {
 //   throttledFunc(); // First call
 // throttledFunc(); // Second call (ignored)
 // throttledFunc(); // Third call (ignored)
-
-
 // const func = () => console.log('Hello');
 // const throttledFunc = opThrottle(func, 1000, { leading: true });
 // throttledFunc(); // First call (executed immediately)
