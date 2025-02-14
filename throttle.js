@@ -21,18 +21,18 @@ function opThrottle(func, wait, options = {}) {
         }
         startTimer();
       } else {
-        lastCall = { inp, context: this }; 
+        lastCall = { inp, context: this };
       }
     };
-    function startTimer() {
-        timer = setTimeout(() => {
-          timer = null;
-          if (lastCall && options.trailing) {
-            func.apply(lastCall.context, lastCall.inp);
-          }
-          lastCall = null;
-        }, wait);
-      }
+      function startTimer() {
+      timer = setTimeout(() => {
+        timer = null;
+        if (lastCall && options.trailing) {
+          func.apply(lastCall.context, lastCall.inp);
+        }
+        lastCall = null;
+      }, wait);
+    }
   }
 
 
