@@ -1,6 +1,7 @@
 function debounce(func, delay = 100) {
     let timer;
     return function (...inp) {
+        clearTimeout(timer);
         timer = setTimeout(() => func.apply(this, inp), delay);
     };
 }
