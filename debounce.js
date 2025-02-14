@@ -8,6 +8,7 @@ function debounce(func, delay = 100) {
 function opDebounce(func, stop, state = false) {
     let timer;
     return function (...inp) {
+        clearTimeout(timer);
         const callNow = state && !timer;
         timer = setTimeout(() => {
             timer = null;
