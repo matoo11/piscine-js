@@ -1,20 +1,19 @@
 function throttle(func, interval) {
-    let enableCall = true;
+    let state = true;
 
     return (...inp) => {
-        if (!enableCall)
-            return;
-
-        enableCall = false;
-        func.apply(this, inp);
-        setTimeout(() => enableCall = true, interval);
+        if (state) {
+            state = false;
+            func(...inp);
+            setTimeout(() => state = true, interval);
+        }
     };
 }
 
 function opThrottle(func, wait, options = {}) {
     let timer = null;
     let lastCall = null;
-
+    
     return function throttled(...inp) {
         if (!timer) {
             if (options.leading !== false) {
@@ -32,7 +31,7 @@ function opThrottle(func, wait, options = {}) {
             timer = null;
             if (lastCall && options.trailing !== false) {
                 func.apply(lastCall.context, lastCall.inp);
-                lastCall = null;
+                lastCall = null; 
             }
         }, wait);
     }
