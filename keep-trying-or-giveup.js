@@ -19,7 +19,6 @@ function timeout(delay = 0, callback = async () => {}) {
             const timer = setTimeout(() => {
                 reject(new Error('timeout'));
             }, delay);
-            clearTimeout(timer)
             callback(...args)
                 .then((final) => {
                     clearTimeout(timer)
