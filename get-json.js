@@ -1,7 +1,8 @@
 async function getJSON(path = '', params = {}) {
     const queryString = Object.entries(params)
         .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
-        .join('&');
+        .join('&')
+        .replace(/%20/g, '+')
     const url = `${path}?${queryString}`;
     const response = await fetch(url);
     if (!response.ok) {
