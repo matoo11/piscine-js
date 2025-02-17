@@ -6,7 +6,7 @@ function series(func) {
             if (i === func.length) {
                 return resolve(results);
             }
-            func[i] 
+            func[i]()
                 .then(final => {
                     results.push(final);
                     i++;
