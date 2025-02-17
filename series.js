@@ -4,12 +4,12 @@ function series(func) {
         let i = 0;
         function next() {
             if (i === func.length) {
-                return resolve(results);
+                return resolve(results); 
             }
-            func[i]()
-                .then(final => {
-                    results.push(final);
-                    i++;
+            Promise.resolve(func[i]())
+                .then((final) => {
+                    results.push(final); 
+                    i++; 
                     next();
                 })
                 .catch(reject);
