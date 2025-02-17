@@ -1,11 +1,10 @@
 async function all(obj) {
+    if (Object.keys(obj).length === 0) {
+        return {}
+    }
     const keys = Object.keys(obj);
     const all = Object.values(obj);
     const obj = {};
-
-    if (Object.keys(obj).length === 0) {
-       return {}
-    } 
     return Promise.all(all).then((values) => {
         const final = {};
         keys.forEach((key, i) => {
