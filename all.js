@@ -2,26 +2,22 @@ function all(obj) {
     return new Promise((resolve, reject) => {
         const keys = Object.keys(obj);
         const results = {};
-        let completedPromises = 0;
+        let state = 0;
         if (keys.length === 0) {
             resolve(results);
             return;
         }
-        const allValues = Object.values(obj).map((value) => {
-            if (value instanceof Promise) {
-                return value; 
-            } else {
-                return Promise.resolve(value); 
-            }
+        keys.forEach(key => {
+            Promise.resolve(obj[key])
+                .then(value => {
+                    results[key] = value;
+                    state++;
+                    if (state === keys.length) {
+                        resolve(results);
+                    }
+                })
+                .catch(reject);
         });
-        Promise.all(allValues)
-            .then((values) => {
-                values.forEach((value, index) => {
-                    results[keys[index]] = value;
-                });
-                resolve(results);
-            })
-            .catch(reject);
     });
 }
 // Promise.all = undefined
