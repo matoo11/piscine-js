@@ -1,21 +1,28 @@
-async function all(obj) {
-    if (Object.keys(obj).length === 0) {
-        return {}; 
-    }
-    const keys = Object.keys(obj);
-    const allValues = Object.values(obj).map((value) => {
-        if (value instanceof Promise) {
-            return value; 
-        } else {
-            return Promise.resolve(value); 
+function all(obj) {
+    return new Promise((resolve, reject) => {
+        const keys = Object.keys(obj);
+        const results = {};
+        let completedPromises = 0;
+        if (keys.length === 0) {
+            resolve(results);
+            return;
         }
+        const allValues = Object.values(obj).map((value) => {
+            if (value instanceof Promise) {
+                return value; 
+            } else {
+                return Promise.resolve(value); 
+            }
+        });
+        Promise.all(allValues)
+            .then((values) => {
+                values.forEach((value, index) => {
+                    results[keys[index]] = value;
+                });
+                resolve(results);
+            })
+            .catch(reject);
     });
-    const values = await Promise.all(allValues);
-    const final = {};
-    keys.forEach((key, i) => {
-        final[key] = values[i]; 
-    });
-    return final;
 }
 // Promise.all = undefined
 // const promise1 = Promise.resolve(3);
