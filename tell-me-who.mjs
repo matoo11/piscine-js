@@ -9,7 +9,7 @@ if (process.argv[2]) {
 
 const file = await readdir(path);
 const guests = file
-    .map(f => f.split('.')[0].split('_').reverse().join(''));
+    .map(f => f.split('.')[0].split('_').reverse().join('\n'));
 
 guests.sort();
 
