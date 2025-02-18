@@ -11,4 +11,4 @@ export function makeVeryDisco(word) {
 }
 
 const results = input.split(' ').map(makeVeryDisco).join(' ');
-
+console.log(results)
