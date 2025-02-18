@@ -4,7 +4,7 @@ let path;
 if (process.argv[2]) {
     path = process.argv[2];
 } else {
-    path = '.'; 
+    path = '.';
 }
 
 const file = await readdir(path);
@@ -16,4 +16,4 @@ guests.sort();
 const count = guests
     .map((g, i) => `${i + 1}. ${g}`);
 
-console.log(count);
+console.log(numberedGuests.join('\n'));
