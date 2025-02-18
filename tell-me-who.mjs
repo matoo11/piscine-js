@@ -16,4 +16,4 @@ guests.sort();
 const count = guests
     .map((g, i) => `${i + 1}. ${g}`);
 
-console.log(numberedGuests.join('\n'));
+console.log(count.join('\n'));
