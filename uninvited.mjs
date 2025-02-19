@@ -12,6 +12,7 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(405);
         return res.end(JSON.stringify({ error: 'method not allowed' }));
     }
+
     const guestName = req.url.slice(1);
     const guestFile = join(gst, `${guestName}.json`);
     const reqdata = [];
@@ -28,9 +29,9 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(201);
         res.end(body);
     } catch (error) {
-        console.error('failed ', error);
+        console.error('Failed to write file:', error);
         res.writeHead(500);
-        res.end(JSON.stringify({ error: 'faile' }));
+        res.end(JSON.stringify({ error: 'server failed' }));
     }
 });
 
