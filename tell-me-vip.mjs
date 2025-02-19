@@ -13,7 +13,7 @@ async function createVipList() {
         if (file.endsWith(file)) {
             const data = JSON.parse(await readFile(join(path, file), 'utf8'));
             if (data.answer.toLowerCase() === ans) {
-                const name = file.split('.')[0].split('_').reverse();
+                const name = file.split('.')[0].split('_').reverse().join(' ');
                 vip.push(name);
             }
         }
