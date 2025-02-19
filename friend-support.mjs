@@ -3,26 +3,25 @@ import { readFile } from 'fs/promises';
 import { join } from 'path';
 
 const host = 'localhost';
-const post = 5000;
-const gst = 'guests';
+const port = 5000;
+const guestsDir = 'guests';
 
 const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
 
     const guestname = req.url.slice(1);
-    const guestFile = join(gst, `${guestname}.json`);
+    const guestFile = join(guestsDir, `${guestname}.json`);
 
-    readFile(guestFile, 'utf8')
-        .then((data) => {
-            res.writeHead(200);
-            res.end(data);
-        })
-        .catch(() => {
-            res.writeHead(500);
-            res.end();
-        });
+    try {
+        const data = await readFile(guestFile, 'utf8');
+        res.writeHead(200);
+        res.end(data);
+    } catch (error) {
+        res.writeHead(500);
+        res.end(JSON.stringify({ error: 'server failed' }));
+    }
 });
 
-server.listen(post, host, () => {
-    console.log(`Server http://${host}:${post}`);
+server.listen(port, host, () => {
+    console.log(`Server http://${host}:${port}`);
 });
