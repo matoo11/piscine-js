@@ -21,10 +21,6 @@ const server = http.createServer(async (req, res) => {
     }
 
     const body = Buffer.concat(reqdata).toString();
-    if (!body) {  
-        res.writeHead(400);
-        return res.end(JSON.stringify({ error: 'no data' }));
-    }
     await writeFile(guestFile, body);
     res.writeHead(201);
     res.end(body);
