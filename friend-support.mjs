@@ -17,11 +17,16 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(200);
         res.end(data);
     } catch (error) {
-        res.writeHead(500);
-        res.end(JSON.stringify({ error: 'server failed' }));
+        if (error.code === 'ENOENT') {
+            res.writeHead(404);
+            res.end(JSON.stringify({ error: 'guest not found' }));
+        } else {
+            res.writeHead(500);
+            res.end(JSON.stringify({ error: 'server failed' }));
+        }
     }
 });
 
 server.listen(port, host, () => {
-    console.log(`Server http://${host}:${port}`);
+    console.log(`Server running at http://${host}:${port}`);
 });
