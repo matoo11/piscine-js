@@ -19,6 +19,7 @@ const server = http.createServer(async (req, res) => {
         })
         .catch(() => {
             res.writeHead(500);
+            res.end();
         });
 });
 
