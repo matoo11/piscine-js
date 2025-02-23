@@ -5,7 +5,7 @@ import { join } from 'path';
 const port = 5000;
 const gst = 'guests';
 const BF = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
-const password = 'abracadabra';
+const password = process.env.PASSWORD || 'abracadabra';
 
 mkdir(gst, { recursive: true }).catch(console.error);
 const server = http.createServer(async (req, res) => {
@@ -38,7 +38,7 @@ const server = http.createServer(async (req, res) => {
             res.writeHead(400);
             return res.end(JSON.stringify({ error: 'Invalid guest name' }));
         }
-        
+
         let parsedBody;
         try {
             parsedBody = JSON.parse(body);
