@@ -3,7 +3,7 @@ import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 
 const port = 5000;
-const gst = process.env.GUESTS_DIR || 'guests'; 
+const gst = process.env.GUESTS_DIR || 'guests';
 const BF = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
 const password = process.env.PASSWORD || 'abracadabra';
 
@@ -14,11 +14,13 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(405);
         return res.end(JSON.stringify({ error: 'Method not allowed' }));
     }
+
     const authHeader = req.headers['authorization'];
     if (!authHeader || !authHeader.startsWith('Basic ')) {
         res.writeHead(401);
         return res.end(JSON.stringify({ error: 'No credentials found' }));
     }
+
     const [username, pwd] = Buffer.from(authHeader.slice(6), 'base64').toString().split(':');
     if (!BF.includes(username) || pwd !== password) {
         res.writeHead(401);
