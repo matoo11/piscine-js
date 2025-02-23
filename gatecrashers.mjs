@@ -38,12 +38,20 @@ const server = http.createServer(async (req, res) => {
             res.writeHead(400);
             return res.end(JSON.stringify({ error: 'Invalid guest name' }));
         }
+        
+        let parsedBody;
+        try {
+            parsedBody = JSON.parse(body);
+        } catch (err) {
+            res.writeHead(400);
+            return res.end(JSON.stringify({ error: 'Invalid JSON data' }));
+        }
 
         try {
             const guestFile = join(gst, `${guestName}.json`);
-            await writeFile(guestFile, body);
+            await writeFile(guestFile, JSON.stringify(parsedBody));
             res.writeHead(200);
-            res.end(body);
+            res.end(JSON.stringify(parsedBody));
         } catch (err) {
             res.writeHead(500);
             res.end(JSON.stringify({ error: 'Server failed' }));
