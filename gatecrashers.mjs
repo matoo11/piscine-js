@@ -8,7 +8,7 @@ const gst = 'guests';
 const BF = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
 const password = process.env.PASSWORD || 'abracadabra';
 
-mkdir(gst, { recursive: true }).catch(console.error);
+mkdir(gst, { recursive: true }).catch(logError);
 const count = new Map();
 const limit = 100; 
 const size = 15 * 60 * 1000;
