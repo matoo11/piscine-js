@@ -1,5 +1,5 @@
 import http from 'http';
-import { writeFile } from 'fs/promises';
+import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 
 const port = 5000;
@@ -7,6 +7,7 @@ const gst = 'guests';
 const BF = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
 const password = 'abracadabra';
 
+mkdir(gst, { recursive: true }).catch(console.error);
 const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     if (req.method !== 'POST') {
