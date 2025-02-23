@@ -10,7 +10,7 @@ const password = process.env.PASSWORD || 'abracadabra';
 
 mkdir(gst, { recursive: true }).catch(console.error);
 const count = new Map();
-const limit = 100;
+const limit = 100; 
 const size = 15 * 60 * 1000;
 
 const logError = (err) => {
@@ -28,7 +28,7 @@ const server = https.createServer(options, async (req, res) => {
     if (!count.has(clientIP)) {
         count.set(clientIP, { count: 1, lastReset: Date.now() });
     } else {
-        const currentTime =Date.now();
+        const currentTime = Date.now();
         const resetTime = currentTime - count.get(clientIP).lastReset;
 
         if (resetTime > size) {
@@ -41,6 +41,9 @@ const server = https.createServer(options, async (req, res) => {
         }
     }
 
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'POST');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Content-Type', 'application/json');
     if (req.method !== 'POST') {
         res.writeHead(405);
