@@ -3,7 +3,7 @@ import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 
 const port = 5000;
-const gst = 'guests';
+const gst = process.env.GUESTS_DIR || 'guests'; 
 const BF = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
 const password = process.env.PASSWORD || 'abracadabra';
 
