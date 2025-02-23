@@ -1,6 +1,7 @@
-import http from 'http';
+import https from 'https';
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
+import { readFileSync } from 'fs';
 
 const port = 5000;
 const gst = 'guests';
@@ -17,15 +18,20 @@ const logError = (err) => {
     console.error(`[${timestamp}] ${err.stack}`);
 };
 
-const server = http.createServer(async (req, res) => {
+const options = {
+    key: readFileSync('key.pem'),
+    cert: readFileSync('cert.pem'),
+};
+
+const server = https.createServer(options, async (req, res) => {
     const clientIP = req.socket.remoteAddress;
     if (!count.has(clientIP)) {
         count.set(clientIP, { count: 1, lastReset: Date.now() });
     } else {
-        const currentTime = Date.now();
-        const resTime = currentTime - count.get(clientIP).lastReset;
+        const currentTime =Date.now();
+        const resetTime = currentTime - count.get(clientIP).lastReset;
 
-        if (resTime > size) {
+        if (resetTime > size) {
             count.set(clientIP, { count: 1, lastReset: currentTime });
         } else if (count.get(clientIP).count >= limit) {
             res.writeHead(429);
@@ -87,5 +93,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(port, () => {
-    console.log(`http://localhost:${port}`);
+    console.log(`https://localhost:${port}`);
 });
