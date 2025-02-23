@@ -33,8 +33,14 @@ const server = http.createServer(async (req, res) => {
             return res.end(JSON.stringify({ error: 'No data provided' }));
         }
 
+        const guestName = req.url.slice(1);
+        if (!guestName || !/^[a-zA-Z0-9_-]+$/.test(guestName)) {
+            res.writeHead(400);
+            return res.end(JSON.stringify({ error: 'Invalid guest name' }));
+        }
+
         try {
-            const guestFile = join(gst, `${req.url.slice(1)}.json`);
+            const guestFile = join(gst, `${guestName}.json`);
             await writeFile(guestFile, body);
             res.writeHead(200);
             res.end(body);
