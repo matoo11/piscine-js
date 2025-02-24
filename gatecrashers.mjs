@@ -1,50 +1,14 @@
-import https from 'https';
-import { writeFile, mkdir } from 'fs/promises';
+import http from 'http';
+import { writeFile } from 'fs/promises';
 import { join } from 'path';
-import { readFileSync } from 'fs';
 
+const host = 'localhost';
 const port = 5000;
 const gst = 'guests';
 const BF = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
-const password = process.env.PASSWORD || 'abracadabra';
+const password = 'abracadabra';
 
-mkdir(gst, { recursive: true }).catch(console.error);
-const count = new Map();
-const limit = 100;
-const size = 15 * 60 * 1000;
-
-const logError = (err) => {
-    const timestamp = new Date().toISOString();
-    console.error(`[${timestamp}] ${err.stack}`);
-};
-
-const options = {
-    key: readFileSync('key.pem'),
-    cert: readFileSync('cert.pem'),
-};
-
-const server = https.createServer(options, async (req, res) => {
-    const clientIP = req.socket.remoteAddress;
-
-    if (!count.has(clientIP)) {
-        count.set(clientIP, { count: 1, lastReset: Date.now() });
-    } else {
-        const currentTime = Date.now();
-        const resetTime = currentTime - count.get(clientIP).lastReset;
-
-        if (resetTime > size) {
-            count.set(clientIP, { count: 1, lastReset: currentTime });
-        } else if (count.get(clientIP).count >= limit) {
-            res.writeHead(429);
-            return res.end(JSON.stringify({ error: 'Too many requests' }));
-        } else {
-            count.get(clientIP).count++;
-        }
-    }
-
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'POST');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
 
     if (req.method !== 'POST') {
@@ -64,41 +28,26 @@ const server = https.createServer(options, async (req, res) => {
         return res.end(JSON.stringify({ error: 'Authorization Required' }));
     }
 
-    let body = '';
-    req.on('data', chunk => body += chunk);
-    req.on('end', async () => {
-        if (!body) {
-            res.writeHead(400);
-            return res.end(JSON.stringify({ error: 'No data provided' }));
-        }
+    let body = req.headers['body'];
+    if (!body) {
+        body = await new Promise(resolve => {
+            let data = '';
+            req.on('data', chunk => data += chunk);
+            req.on('end', () => resolve(data));
+        });
+    }
 
-        const guestName = req.url.slice(1);
-        if (!guestName || !/^[a-zA-Z0-9_-]+$/.test(guestName)) {
-            res.writeHead(400);
-            return res.end(JSON.stringify({ error: 'Invalid guest name' }));
-        }
-
-        let parsedBody;
-        try {
-            parsedBody = JSON.parse(body);
-        } catch (err) {
-            res.writeHead(400);
-            return res.end(JSON.stringify({ error: 'Invalid JSON data' }));
-        }
-
-        try {
-            const guestFile = join(gst, `${guestName}.json`);
-            await writeFile(guestFile, JSON.stringify(parsedBody));
-            res.writeHead(200);
-            res.end(JSON.stringify(parsedBody));
-        } catch (err) {
-            logError(err);
-            res.writeHead(500);
-            res.end(JSON.stringify({ error: 'Server failed' }));
-        }
-    });
+    try {
+        const guestFile = join(gst, `${req.url.slice(1)}.json`);
+        await writeFile(guestFile, body);
+        res.writeHead(200);
+        res.end(body);
+    } catch (err) {
+        res.writeHead(500);
+        res.end(JSON.stringify({ error: 'Server failed' }));
+    }
 });
 
-server.listen(port, () => {
-    console.log(`https://localhost:${port}`);
+server.listen(port, host, () => {
+    console.log(`http://${host}:${port}`);
 });
